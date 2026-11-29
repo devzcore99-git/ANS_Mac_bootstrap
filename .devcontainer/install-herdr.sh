@@ -45,9 +45,9 @@ set -euo pipefail
 # Pinned release. Both digests come from https://herdr.dev/latest.json, which
 # publishes one per target; they are also the digests the vendor installer
 # verifies against.
-HERDR_VERSION="0.8.2"
-SHA256_X86_64="976150a14d490c94b243ea2e1a7eb2dfb67f12e36b182db90936f6728e6aecf4"
-SHA256_AARCH64="f55610658e1c2e0d2aaef730b4b2ab885f7f8ba00285ab372bfb14f2e3d5b40d"
+HERDR_VERSION="0.9.5"
+SHA256_X86_64="14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
+SHA256_AARCH64="17d7536f2da50859523680ef279dffcac8e4a235f4e46fe8da6c2ec44141897c"
 
 # /usr/local/bin, not ~/.local/bin (where herdr installs itself by default):
 # it is on PATH for every shell and every lifecycle hook without depending on
@@ -125,7 +125,12 @@ fi
 #
 #   claude   -> ~/.claude/hooks/herdr-agent-state.sh, registered as a hook in
 #               ~/.claude/settings.json
-#   opencode -> ~/.config/opencode/plugins/herdr-agent-state.js
+#   opencode -> ~/.config/opencode/plugins/herdr-agent-state.js (server), plus
+#               herdr-tui-session.js and herdr-opencode/tui.js, registered in
+#               tui.jsonc (opencode 1.x) and cli.json (2.x). Under 2.x the state
+#               is reported from the pane's TUI, so a headless `opencode run`
+#               falls back to screen detection. 0.8.2's plugin was 1.x-only and
+#               2.x refused to load it; 0.9.x supports both.
 #
 # Two things worth knowing about where those land:
 #

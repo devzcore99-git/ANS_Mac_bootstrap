@@ -7,7 +7,7 @@
   //The tag is a hash of the Dockerfile and the files it copies, so it changes
   //whenever they do: after editing any of them, set it to the output of
   //`.devcontainer/build-image.sh --print-tag` (check.sh fails until you do).
-  "image": "dev-template:c3e83b420e9b",
+  "image": "dev-template:919aa664643e",
 
   //Empty on purpose.  node, gh, claude-code and python used to be features
   //here; they are pinned steps in the Dockerfile now, because DevPod re-ran
